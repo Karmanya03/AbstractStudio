@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstract Studio - Gaming Reimagined</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Boot Sequence -->
+    <div id="boot-screen">
+        <div class="boot-content">
+            <div class="boot-logo">
+                <div class="logo-text" data-text="ABSTRACT STUDIO">ABSTRACT STUDIO</div>
+            </div>
+            <div class="boot-loading">
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p class="loading-text">
+                    <span class="loading-label">INITIALIZING EXPERIENCE</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cursor Trail Effect -->
+    <canvas id="cursor-trail"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    <div class="cursor-coordinates">0/0</div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <input type="checkbox" id="hamburger-toggle">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo-1.png" alt="Abstract Studio" class="logo-img" data-logo="logo-1.png">
+            </div>
+            
+            <!-- Hamburger Menu (Mobile Only) -->
+            <label class="hamburger" for="hamburger-toggle">
+                <svg viewBox="0 0 32 32">
+                    <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+                    <path class="line" d="M7 16 27 16"></path>
+                </svg>
+            </label>
+            
+            <div class="nav-links">
+                <a href="#home" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\home</span><span class="nav-uc">\HOME</span></span></span></a>
+                <a href="#about" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\about</span><span class="nav-uc">\ABOUT</span></span></span></a>
+                <a href="#services" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\services</span><span class="nav-uc">\SERVICES</span></span></span></a>
+                <a href="#games" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\games</span><span class="nav-uc">\GAMES</span></span></span></a>
+                <a href="#testimonials" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\testimonials</span><span class="nav-uc">\TESTIMONIALS</span></span></span></a>
+                <a href="#partners" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\partners</span><span class="nav-uc">\PARTNERS</span></span></span></a>
+                <a href="#contact" class="nav-link"><span class="nav-swap"><span class="nav-roller"><span class="nav-lc">\contact</span><span class="nav-uc">\CONTACT</span></span></span></a>
+            </div>
+            <div class="nav-cta">
+                <button class="cta-btn">
+                    <div class="btn-state btn-text-default">HIRE US</div>
+                    <div class="btn-state btn-text-hover">HIRE US</div>
+                    <span class="btn-light-rotation"></span>
+                    <span class="btn-light-rotation2"></span>
+                    <span class="btn-light-rotation3"></span>
+                    <span class="btn-light-rotation4"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="glitch-text" data-text="GAMING">GAMING</span>
+                    <span class="glitch-text" data-text="REIMAGINED">REIMAGINED</span>
+                </h1>
+                <div class="ticker-wrapper">
+                    <div class="ticker">
+                        <span>GAMING REIMAGINED</span>
+                        <span>GAMING REIMAGINED</span>
+                        <span>GAMING REIMAGINED</span>
+                        <span>GAMING REIMAGINED</span>
+                    </div>
+                </div>
+                <p class="hero-subtitle">We craft immersive digital worlds that blur the line between fiction and reality</p>
+                <div class="hero-cta">
+                    <button class="primary-btn">
+                        <div class="btn-state btn-text-default">TRY PROP-OCALYPSE</div>
+                        <div class="btn-state btn-text-hover">TRY PROP-OCALYPSE</div>
+                        <span class="btn-light-rotation"></span>
+                        <span class="btn-light-rotation2"></span>
+                        <span class="btn-light-rotation3"></span>
+                        <span class="btn-light-rotation4"></span>
+                    </button>
+                    <button class="secondary-btn">
+                        <div class="btn-state btn-text-default">EXPLORE</div>
+                        <div class="btn-state btn-text-hover">EXPLORE</div>
+                        <span class="btn-light-rotation"></span>
+                        <span class="btn-light-rotation2"></span>
+                        <span class="btn-light-rotation3"></span>
+                        <span class="btn-light-rotation4"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="cube-container">
+                    <div class="cube">
+                        <div style="--x:-1; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                        <div style="--x:0; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                        <div style="--x:1; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                    </div>
+                    <div class="cube">
+                        <div style="--x:-1; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                        <div style="--x:0; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                        <div style="--x:1; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                    </div>
+                    <div class="cube">
+                        <div style="--x:-1; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                        <div style="--x:0; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                        <div style="--x:1; --y:0;">
+                            <span style="--i:3;"></span>
+                            <span style="--i:2;"></span>
+                            <span style="--i:1;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scrolldown-container">
+            <div class="scrolldown" style="--color: #ffffff">
+                <div class="chevrons">
+                    <div class="chevrondown"></div>
+                    <div class="chevrondown"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-line">//</span>
+                    <span class="glitch" data-text="WHO_WE_ARE">WHO_WE_ARE</span>
+                </h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-main">Founded in 2024, <span class="highlight">Abstract Studio</span> represents the convergence of art, technology, and storytelling. Our team of visionaries, technologists, and dreamers are united by a singular mission: to create gaming experiences that transcend entertainment and become transformative journeys.</p>
+                    <p>Taking inspiration from industry pioneers while forging our own path, we're building games that challenge conventions and expand the boundaries of what interactive entertainment can achieve.</p>
+                    <blockquote class="quote">
+                        <p>"We don't just make games. We craft realities."</p>
+                        <cite>— Karmanya Singh Ravindra, Co-Founder & CTO</cite>
+                    </blockquote>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="2">0</div>
+                        <div class="stat-label">Industry Veterans</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="3">0</div>
+                        <div class="stat-label">Games in Development</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Creative Innovation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-line">//</span>
+                    <span class="glitch" data-text="OUR_SERVICES">OUR_SERVICES</span>
+                </h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎮</div>
+                    <h3 class="service-title">Game Development</h3>
+                    <p class="service-desc">From concept to launch, we create captivating gaming experiences across platforms.</p>
+                    <ul class="service-features">
+                        <li>Unity 3D - cross-platform development</li>
+                        <li>Unreal Engine - High-fidelity graphics</li>
+                        <li>C#/C++/Blueprints - Custom mechanics</li>
+                        <li>Mobile & Desktop - Seamless experiences</li>
+                    </ul>
+                    <div class="service-overlay"></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🥽</div>
+                    <h3 class="service-title">AR/VR Experiences</h3>
+                    <p class="service-desc">Pushing the boundaries of reality with immersive AR and VR applications.</p>
+                    <ul class="service-features">
+                        <li>AR Development - iOS and Android</li>
+                        <li>VR Development - Oculus</li>
+                        <li>Mixed Reality Solutions</li>
+                        <li>Immersive Storytelling</li>
+                    </ul>
+                    <div class="service-overlay"></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👻</div>
+                    <h3 class="service-title">Ghost/Co-op Studio</h3>
+                    <p class="service-desc">Flexible partnership models to bring your gaming vision to life.</p>
+                    <ul class="service-features">
+                        <li>White Label Development</li>
+                        <li>Co-development - Collaborative creation</li>
+                        <li>Project Rescue - Troubled productions</li>
+                        <li>Scalable Teams - Indie to AAA</li>
+                    </ul>
+                    <div class="service-overlay"></div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3 class="service-title">Why Choose Us</h3>
+                    <p class="service-desc">Industry expertise with a passion for innovation and quality.</p>
+                    <ul class="service-features">
+                        <li>Technical Excellence - C++, C#, Blueprints</li>
+                        <li>Full Spectrum - Personal to industry-level</li>
+                        <li>Innovative Approach - Art meets technology</li>
+                        <li>End-to-End Service - Complete support</li>
+                    </ul>
+                    <div class="service-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-line">//</span>
+                    <span class="glitch" data-text="OUR_GAMES">OUR_GAMES</span>
+                </h2>
+            </div>
+            <div class="games-container">
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-placeholder">HIDE & SEEK</div>
+                        <div class="game-status coming">Coming 2026</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Hide and Seek</h3>
+                        <p class="game-description">A childhood classic fun game made digital.</p>
+                        <div class="game-tags">
+                            <span class="tag">Fast-Paced</span>
+                            <span class="tag">Fun to play</span>
+                            <span class="tag">Nostalgic</span>
+                        </div>
+                    </div>
+                    <div class="game-hover-effect"></div>
+                </div>
+
+                <div class="game-card featured">
+                    <div class="game-image">
+                        <div class="game-placeholder">PROP-OCALYPSE</div>
+                        <div class="game-status beta">Beta Release 2026</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Prop-Ocalypse</h3>
+                        <p class="game-description">A fast-paced thriller action game.</p>
+                        <div class="game-tags">
+                            <span class="tag">Action-packed</span>
+                            <span class="tag">Interactive maps</span>
+                            <span class="tag">Immersive gameplay</span>
+                        </div>
+                        <button class="play-btn">PLAY NOW</button>
+                    </div>
+                    <div class="game-hover-effect"></div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image">
+                        <div class="game-placeholder">PISS THE WARDEN</div>
+                        <div class="game-status coming">Coming Q4 2026</div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Piss the Warden</h3>
+                        <p class="game-description">Our most ambitious project yet - a genre-defying experience that will redefine what games can be.</p>
+                        <blockquote>"When the warden pisses you off - what you'll have to offer?"</blockquote>
+                    </div>
+                    <div class="game-hover-effect"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-line">//</span>
+                    <span class="glitch" data-text="WHAT_PEOPLE_SAY">WHAT_PEOPLE_SAY</span>
+                </h2>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">Abstract Studio is poised to become one of the most innovative forces in gaming. Their attention to detail and creative vision sets them apart from the crowd.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><img src="Shantanu.jpg" alt="Shantanu Swami" /></div>
+                        <div class="author-info">
+                            <h4 class="author-name">Shantanu Swami</h4>
+                            <p class="author-role">Game Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">The team at Abstract has a unique approach to game design that feels both fresh and familiar. Can't wait to see what they release next.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><img src="suhas.jpg" alt="Suhas G J" /></div>
+                        <div class="author-info">
+                            <h4 class="author-name">Suhas G J</h4>
+                            <p class="author-role">Blender Artist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">Their technical prowess combined with artistic vision makes Abstract Studio a developer to watch closely in the coming years.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><img src="valuebhai.jpg" alt="S K Vallabh" /></div>
+                        <div class="author-info">
+                            <h4 class="author-name">S K Vallabh</h4>
+                            <p class="author-role">Blender Artist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="partners-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-accent">//</span> OUR PARTNERS
+                </h2>
+                <p class="section-subtitle">Trusted by Industry Leaders</p>
+            </div>
+
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <img src="/PerplexityAI.png" alt="Perplexity AI" />
+                    </div>
+                    <div class="partner-name">Perplexity AI</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/NVIDIA_logo.svg" alt="Nvidia" />
+                    </div>
+                    <div class="partner-name">Nvidia</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Intel_logo_%282006-2020%29.svg" alt="Intel" />
+                    </div>
+                    <div class="partner-name">Intel</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <img src="STPI-logo.png" alt="STPI" />
+                    </div>
+                    <div class="partner-name">STPI</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-line">//</span>
+                    <span class="glitch" data-text="GET_IN_TOUCH">GET_IN_TOUCH</span>
+                </h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Our Location</h3>
+                        <p>Abstract Studio<br>Udipalya, Kanakpura Road<br>Bengaluru-82, IN</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">✉️</div>
+                        <h3>Email Us</h3>
+                        <p>info@abstractstudio.in</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🌐</div>
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="https://x.com/AbstractStudioX" target="_blank">Twitter</a>
+                            <a href="https://www.instagram.com/abstractstudio_in" target="_blank">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">SEND MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#games">Our Games</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://x.com/AbstractStudioX" target="_blank">Twitter</a></li>
+                        <li><a href="https://www.instagram.com/abstractstudio_in" target="_blank">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Abstract Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" src="Chill Vibes Ahead.mp3" preload="auto" loop></audio>
+
+    <!-- Sound Toggle -->
+    <button id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Toggle sound">
+        <span class="sound-icon">�</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
