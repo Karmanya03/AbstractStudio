@@ -949,7 +949,7 @@ p, li, a, button, input, textarea, label, small {
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 200%;
+    height: 100%;
     object-fit: cover;
     z-index: -1; /* behind content */
     opacity: 0.25; /* keep subtle under content */
@@ -980,7 +980,7 @@ p, li, a, button, input, textarea, label, small {
 
 .hero-content {
     max-width: 1400px;
-    width: 110%;
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 60px;
