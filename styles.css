@@ -1103,7 +1103,6 @@ p, li, a, button, input, textarea, label, small {
     box-shadow: 0 5px 40px rgba(255, 255, 255, 0.6), 0 0 80px rgba(255, 255, 255, 0.5);
     transition: 0.2s;
     transform: translateY(-3px);
-    color: var(--dark);
 }
 
 .primary-btn:hover .btn-text-default {
@@ -1159,7 +1158,6 @@ p, li, a, button, input, textarea, label, small {
     box-shadow: 0 5px 40px rgba(255, 255, 255, 0.6), 0 0 80px rgba(255, 255, 255, 0.5);
     transition: 0.2s;
     transform: translateY(-3px);
-    color: var(--dark);
 }
 
 .secondary-btn:hover .btn-text-default {
@@ -2188,7 +2186,7 @@ section {
 .testimonial-card:hover {
     transform: translateY(-2px);
     border-color: var(--primary);
-    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+       box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
     background: rgba(0, 0, 0, 0.8);
 }
 
@@ -3100,14 +3098,14 @@ img {
         letter-spacing: 2px;
         text-align: center;
         width: 100%;
-        padding: 0 15px;
+        padding: 0 10px;
     }
     
     .section-subtitle {
         font-size: 14px;
         text-align: center;
         width: 100%;
-        padding: 0 15px;
+        padding: 0 10px;
     }
 
     /* Hero CTA buttons - full width */
@@ -3280,8 +3278,8 @@ img {
     .form-group input,
     .form-group textarea {
         width: 100%;
-        font-size: 15px;
-        padding: 15px;
+        font-size: 16px;
+        padding: 16px;
     }
     
     .form-group label {
@@ -3665,4 +3663,23 @@ img {
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--secondary);
+}
+
+/* Desktop fixes to mirror live-server layout and avoid video zoom after deploy */
+@media (min-width: 769px) {
+  .hero-section {
+    /* Let the background video truly start at the very top behind navbar */
+    padding: 0 40px 40px !important; /* remove top padding that can cause zoom-like crop */
+  }
+  .hero-content {
+    /* Add back spacing below fixed navbar so text doesn't overlap */
+    padding-top: 120px !important;
+  }
+  .hero-bg-video {
+    /* Ensure video fills section on desktop deployments consistently */
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 50% !important;
+  }
 }
