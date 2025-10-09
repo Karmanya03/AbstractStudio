@@ -594,9 +594,9 @@ p, li, a, button, input, textarea, label, small {
     height: 100%;
     width: auto;
     position: relative;
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-    transition: all 0.3s ease;
-    animation: logoImgGlitch 3s ease-in-out infinite;
+    filter: none; /* removed glow */
+    transition: none; /* removed transitions */
+    animation: none; /* removed glitch animation */
 }
 
 @keyframes logoImgGlitch {
@@ -635,10 +635,8 @@ p, li, a, button, input, textarea, label, small {
 }
 
 .logo:hover .logo-img {
-    filter: 
-        drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
-        drop-shadow(0 0 40px rgba(255, 255, 255, 0.5));
-    transform: scale(1.05);
+    filter: none; /* no hover glow */
+    transform: none; /* no hover scale */
 }
 
 .nav-links {
@@ -1964,7 +1962,7 @@ section {
     text-align: center;
     z-index: 1;
     text-shadow: 
-        0 0 20px var(--primary),
+        0 0 20px rgba(255, 255, 255, 0.5),
         0 0 40px rgba(255, 255, 255, 0.5);
     animation: textGlow 2s ease-in-out infinite;
 }
@@ -2656,6 +2654,100 @@ section {
     font-size: 14px;
 }
 
+/* Footer Rubik Cube */
+.footer-cube {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+}
+
+@keyframes animateFooterCube {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+.cube-container-footer {
+    position: relative;
+    top: -52px; /* 65% of -80px */
+    transform: skewY(-20deg);
+    animation: animateFooterCube 5s linear infinite;
+}
+
+.cube-container-footer .cube {
+    position: relative;
+    z-index: 2;
+}
+
+.cube-container-footer .cube:nth-child(2) {
+    z-index: 1;
+    translate: -39px -39px; /* 65% of -60px */
+}
+
+.cube-container-footer .cube:nth-child(3) {
+    z-index: 3;
+    translate: 39px 39px; /* 65% of 60px */
+}
+
+.cube-container-footer .cube div {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 19.5px; /* 65% of 30px */
+    translate: calc(-45.5px * var(--x)) calc(-39px * var(--y)); /* 65% of -70px and -60px */
+}
+
+.cube-container-footer .cube div span {
+    position: relative;
+    display: inline-block;
+    width: 32.5px; /* 65% of 50px */
+    height: 32.5px; /* 65% of 50px */
+    background: #dcdcdc;
+    z-index: calc(1 * var(--i));
+    transition: 1.5s;
+}
+
+.cube-container-footer .cube div span:hover {
+    transition: 0s;
+    background: #ef4149;
+    filter: drop-shadow(0 0 30px #ef4149);
+}
+
+.cube-container-footer .cube div span:hover:before,
+.cube-container-footer .cube div span:hover:after {
+    transition: 0s;
+    background: #ef4149;
+}
+
+.cube-container-footer .cube div span:before {
+    content: "";
+    position: absolute;
+    left: -26px; /* 65% of -40px */
+    width: 26px; /* 65% of 40px */
+    height: 100%;
+    background: #fff;
+    transform-origin: right;
+    transform: skewY(45deg);
+    transition: 1.5s;
+}
+
+.cube-container-footer .cube div span:after {
+    content: "";
+    position: absolute;
+    top: -26px; /* 65% of -40px */
+    left: 0px;
+    width: 100%;
+    height: 26px; /* 65% of 40px */
+    background: #f2f2f2;
+    transform-origin: bottom;
+    transform: skewX(45deg);
+    transition: 1.5s;
+}
+
 /* Sound Toggle */
 .sound-toggle {
     position: fixed;
@@ -3295,6 +3387,11 @@ img {
         padding: 0 15px;
     }
     
+    /* Hide footer cube on mobile */
+    .footer-cube {
+        display: none;
+    }
+    
     .footer-social {
         justify-content: center;
     }
@@ -3681,5 +3778,18 @@ img {
     height: 100% !important;
     object-fit: cover !important;
     object-position: 50% 50% !important;
+  }
+}
+
+/* Desktop: limit ticker width and center it under the title */
+@media (min-width: 769px) {
+  .ticker-wrapper {
+    max-width: 720px;
+    margin-left: 0; /* align with hero text left edge */
+  }
+  /* With cube removed, ensure hero content displays well on desktop */
+  .hero-content {
+    grid-template-columns: 1fr; /* single column so text stays centered/left without empty space */
+    max-width: 1200px;
   }
 }
