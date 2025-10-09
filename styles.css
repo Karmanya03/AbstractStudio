@@ -944,9 +944,43 @@ p, li, a, button, input, textarea, label, small {
     width: 100%;
 }
 
+/* Full-bleed hero background video */
+.hero-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 200%;
+    object-fit: cover;
+    z-index: -1; /* behind content */
+    opacity: 0.25; /* keep subtle under content */
+    pointer-events: none;
+    background: #000; /* fallback color while loading */
+    /* iOS/Safari hints */
+    transform: translateZ(0);
+    will-change: transform, opacity;
+}
+
+/* Mobile/portrait: show more of the video frame and avoid heavy cropping */
+@media (max-width: 768px), (max-aspect-ratio: 9/16) {
+    .hero-bg-video {
+        object-fit:contain; /* fill area without top letterbox */
+        object-position: 50% 13%; /* slight top bias so 'GAMING' is covered */
+        height: 53vh; /* only cover top portion */
+        background-color: #000; /* letterbox area color */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-bg-video {
+        object-fit: cover;
+        object-position: 95% 8%;
+        height: 60vh; /* a bit more coverage on very small screens */
+    }
+}
+
 .hero-content {
     max-width: 1400px;
-    width: 100%;
+    width: 110%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 60px;
@@ -1010,23 +1044,8 @@ p, li, a, button, input, textarea, label, small {
     margin-top: 40px;
 }
 
-.primary-btn,
-.secondary-btn {
-    padding: 15px 40px;
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    border: 2px solid var(--primary);
-    background: transparent;
-    color: var(--primary);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-    letter-spacing: 2px;
-    z-index: 1;
-}
+/* Reset legacy CTA button styles since we're switching to glowing buttons */
+.primary-btn, .secondary-btn { display: none; }
 
 .primary-btn::before,
 .secondary-btn::before {
@@ -1172,6 +1191,31 @@ p, li, a, button, input, textarea, label, small {
     transform: translateY(-1px);
 }
 
+/* Glowing button styles (from user spec) */
+.glowing-box { isolation: isolate; overflow: hidden; border-radius: 999px; display: inline-block; position: relative; transition: 0.4s cubic-bezier(0.77, -0.68, 0.62, 1.23); }
+.glowing-box:hover { transition: 0.4s cubic-bezier(0.77, -0.68, 0.62, 1.23); transform: scale(1.05); box-shadow: 1px 1px 20px 1px rgba(255, 255, 255, 0.08); }
+.glowing-box-active .glowing-box-animations, .glowing-box-active .glowing-box-borders-masker { opacity: 1; }
+.glowing-box-animations { opacity: 0; pointer-events: none; transition: 1s ease opacity; }
+.glowing-box-animations, .glowing-box-borders { left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); width: 100%; }
+.glowing-box-animations:before, .glowing-box-borders:before { content: ""; float: left; padding-top: 100%; }
+.glowing-box-glow { filter: blur(10px); opacity: 0.1; }
+.glowing-box-animations * { height: 100%; left: 0; position: absolute; top: 0; width: 100%; }
+.glowing-box-stars-masker { background-image: radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px); background-size: 8px 8px; opacity: 0.15; }
+.glowing-box-borders-masker { border-radius: 999px; content: ""; inset: 0; left: 0; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; -webkit-mask-composite: xor; opacity: 0; padding: 0.5px; pointer-events: none; position: absolute; top: 0; transition: 1s ease opacity; }
+.glowing-box-borders { animation: borderTurnWithTranslate var(--animation-speed) infinite linear; }
+.glowing-box-button { background: radial-gradient(107.5% 107.5% at 50% 215%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 100%), rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; cursor: pointer; padding: 10px 26px; position: relative; z-index: 1; font-feature-settings: "cv06" on, "calt" off, "liga" off; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 24px; color: #fff; background-clip: padding-box; }
+.glowing-box .glowing-box-button { overflow: visible; }
+.glowing-box-button:after { background: radial-gradient(73% 117% at 50% 126%, rgba(230, 230, 230, 0.75) 0%, rgba(255, 255, 255, 0) 100%); border-radius: 999px; content: ""; height: calc(100% + 4px); left: -2px; opacity: 0; position: absolute; top: -2px; transition: 1s all; width: calc(100% + 4px); }
+.glowing-box-button .glowing-span { background: linear-gradient(180deg, rgba(255,255,255,0.3) 8.85%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; display: block; }
+.glowing-box-button:hover:after { opacity: 0.7; }
+@keyframes borderTurnWithTranslate { 0% { transform: translate(-50%, -50%) rotate(0); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes borderTurn { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Button sizing contexts */
+.nav-cta .glowing-box-button { padding: 8px 22px; font-size: 13px; }
+.hero-cta .glowing-box-button { padding: 12px 28px; font-size: 14px; }
+.hero-cta .glowing-box { transform: translateZ(0); }
+
 /* Floating Cube */
 .hero-visual {
     display: flex;
@@ -1195,7 +1239,7 @@ p, li, a, button, input, textarea, label, small {
 .cube-container {
     position: relative;
     top: -80px;
-    transform: skewY(-20deg);
+    transform: scale(0.92) skewY(-20deg); /* slight global reduction */
     animation: animate 5s linear infinite;
     display: flex;
     align-items: center;
@@ -1221,15 +1265,15 @@ p, li, a, button, input, textarea, label, small {
     position: absolute;
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    translate: calc(-70px * var(--x)) calc(-60px * var(--y));
+    gap: 28px; /* slightly tighter */
+    translate: calc(-66px * var(--x)) calc(-56px * var(--y));
 }
 
 .cube-container .cube div span {
     position: relative;
     display: inline-block;
-    width: 50px;
-    height: 50px;
+    width: 46px; /* reduced */
+    height: 46px; /* reduced */
     background: #dcdcdc;
     z-index: calc(1 * var(--i));
     transition: 1.5s;
@@ -2970,8 +3014,8 @@ img {
 
     /* Hero section mobile - full width with proper spacing */
     .hero-section {
-        padding: 100px 0 40px !important;
-        min-height: auto;
+        padding: 0 0 40px !important; /* let video start at the very top */
+        min-height: 68vh; /* stretch video area slightly on mobile */
         width: 100%;
         display: flex;
         flex-direction: column;
@@ -2980,7 +3024,7 @@ img {
     .hero-content {
         width: 100%;
         max-width: 100%;
-        padding: 0 15px !important;
+        padding: 100px 15px 0 !important; /* preserve spacing under fixed navbar */
         display: flex;
         flex-direction: column;
         gap: 40px;
@@ -3007,7 +3051,7 @@ img {
 
     /* Center cube on mobile; keep size, remove skew for readability */
     .cube-container {
-        transform: scale(0.7) skewY(0deg);
+        transform: scale(0.65) skewY(0deg);
         top: 0;
         margin: 0 auto;
     }
@@ -3290,15 +3334,15 @@ img {
     
     /* Hero section */
     .hero-section {
-        padding: 90px 0 30px !important;
-        min-height: auto;
+        padding: 0 0 30px !important; /* video reaches top on small phones */
+        min-height: 74vh; /* a bit more on very small screens */
         width: 100%;
     }
     
     .hero-content {
         gap: 30px;
         width: 100%;
-        padding: 0 10px !important;
+        padding: 90px 10px 0 !important; /* keep headline clear below navbar */
     }
     
     .hero-text {
@@ -3361,7 +3405,7 @@ img {
     
     /* Ensure only cube container has transforms; shrink on very small screens to avoid overlap */
     .cube-container {
-        transform: scale(0.6) skewY(0deg);
+        transform: scale(0.56) skewY(0deg);
         top: 0;
         margin: 0 auto;
     }

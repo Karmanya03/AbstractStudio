@@ -181,7 +181,7 @@ function animateCursor() {
 animateCursor();
 
 // Cursor hover effects
-const hoverElements = document.querySelectorAll('a, button, .nav-link, .cta-btn, .service-card, .game-card, input, textarea, .cube');
+const hoverElements = document.querySelectorAll('a, button, .nav-link, .cta-btn, .glowing-box-button, .service-card, .game-card, input, textarea, .cube');
 
 hoverElements.forEach(element => {
     element.addEventListener('mouseenter', () => {
@@ -901,4 +901,45 @@ if (soundToggleBtn && bgAudio) {
       img.style.mixBlendMode = 'screen';
     }
   }
+})();
+
+// ===== HERO BACKGROUND VIDEO AUTOPLAY (MOBILE-SAFE) =====
+(function ensureHeroVideoAutoplay() {
+    const video = document.querySelector('.hero-bg-video');
+    if (!video) return;
+    // Attributes for iOS inline playback are already in markup, but force them just in case
+    video.setAttribute('muted', '');
+    video.muted = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
+    const tryPlay = async () => {
+        try {
+            await video.play();
+        } catch (e) {
+            // Autoplay failed (likely due to browser policy). Keep poster and retry on first interaction.
+            const onUserGesture = async () => {
+                try {
+                    await video.play();
+                    window.removeEventListener('touchstart', onUserGesture);
+                    window.removeEventListener('click', onUserGesture);
+                } catch {}
+            };
+            window.addEventListener('touchstart', onUserGesture, { once: true, passive: true });
+            window.addEventListener('click', onUserGesture, { once: true });
+        }
+    };
+
+    // Try immediately and again after load (helps Safari when metadata isn’t ready yet)
+    tryPlay();
+    window.addEventListener('load', tryPlay, { once: true });
+
+    // Pause when not visible to save battery; resume on show
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            try { video.pause(); } catch {}
+        } else {
+            tryPlay();
+        }
+    });
 })();
