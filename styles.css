@@ -1,5 +1,5 @@
 /* Reset & Base Styles */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&family=Audiowide&family=Oxanium:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap');
 
 * {
     margin: 0;
@@ -22,6 +22,11 @@
     --cyber-pink: #ff00ff;
     --cyber-red: #ff0055;
     --cyber-blue: #0099ff;
+
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --font-display: 'Space Grotesk', var(--font-sans);
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html {
@@ -29,12 +34,39 @@ html {
 }
 
 body {
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     background: var(--dark);
     color: var(--text);
     overflow-x: hidden;
     line-height: 1.6;
     cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Minimalist typography defaults */
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+p, li, a, button, input, textarea, label, small {
+    font-family: var(--font-sans);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 /* Custom Cursor - Diamond Shape */
@@ -133,7 +165,7 @@ body {
     left: 0;
     top: 0;
     transform-origin: center top;
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--primary);
     background: rgba(0, 0, 0, 0.9);
@@ -288,7 +320,7 @@ body {
         -2px 0 2px rgba(0, 255, 255, 0.5);
     letter-spacing: 18px;
     animation: minimalGlitch 4s ease-in-out infinite;
-    font-family: 'Audiowide', 'Orbitron', sans-serif;
+    font-family: var(--font-display);
     position: relative;
     display: inline-block;
     text-transform: uppercase;
@@ -433,7 +465,7 @@ body {
     color: rgba(255, 255, 255, 0.7);
     text-align: center;
     font-size: 13px;
-    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-family: var(--font-sans);
     font-weight: 400;
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -621,7 +653,7 @@ body {
     position: relative;
     padding: 10px 20px;
     transition: all 0.3s ease;
-    letter-spacing: 1px;
+    letter-spacing: 0.3px;
     background: rgba(255, 255, 255, 0.02);
     clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
     border: 1px solid transparent;
@@ -739,7 +771,7 @@ body {
     transition: 0.5s;
     overflow: hidden;
     border: 3px solid var(--primary);
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     cursor: pointer;
     z-index: 1;
 }
@@ -981,7 +1013,7 @@ body {
 .primary-btn,
 .secondary-btn {
     padding: 15px 40px;
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -1043,7 +1075,7 @@ body {
     transition: 0.5s;
     overflow: hidden;
     border: 3px solid var(--primary);
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     cursor: pointer;
     z-index: 1;
 }
@@ -1099,7 +1131,7 @@ body {
     transition: 0.5s;
     overflow: hidden;
     border: 3px solid var(--accent);
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     cursor: pointer;
     z-index: 1;
 }
@@ -1681,17 +1713,33 @@ section {
 }
 
 .service-icon {
-    font-size: 48px;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 0 10px var(--primary));
-    transition: all 0.3s ease;
+    font-size: 28px; /* base size for icon font */
+    line-height: 1;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    opacity: 0.85;
+    transition: color 0.2s ease, opacity 0.2s ease;
     position: relative;
     z-index: 1;
 }
 
 .service-card:hover .service-icon {
-    transform: scale(1.1) rotate(5deg);
-    filter: drop-shadow(0 0 20px var(--primary));
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 0.95;
+}
+
+/* Image-based service icon support */
+.service-icon .icon-img {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: invert(1) grayscale(100%) brightness(0.95) contrast(1.1);
+    opacity: 0.85;
+}
+.service-card:hover .service-icon .icon-img {
+    filter: invert(1) grayscale(100%) brightness(1.05) contrast(1.1);
+    opacity: 0.95;
 }
 
 .service-title {
@@ -1743,6 +1791,33 @@ section {
 
 .service-features li:hover::before {
     text-shadow: 0 0 10px var(--primary);
+}
+
+/* Subtle icon row under service cards */
+.service-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+.service-meta .meta-icon {
+    font-size: 18px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Ensure image-based meta icons visually match FA glyphs */
+.service-meta .icon-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    /* Blend so black backgrounds in the image disappear on dark cards */
+    mix-blend-mode: screen;
+    opacity: 0.9;
+}
+.service-card:hover .service-meta .icon-img {
+    opacity: 1;
 }
 
 /* Games Section */
@@ -1963,7 +2038,7 @@ section {
     background: var(--primary);
     color: var(--dark);
     border: none;
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -2050,7 +2125,7 @@ section {
     left: 20px;
     font-size: 80px;
     color: rgba(255, 255, 255, 0.1);
-    font-family: serif;
+    font-family: var(--font-display);
     line-height: 1;
 }
 
@@ -2268,7 +2343,7 @@ section {
     color: var(--primary);
     letter-spacing: 1px;
     text-transform: uppercase;
-    font-family: 'Orbitron', sans-serif;
+    font-family: var(--font-sans);
 }
 
 /* Contact Section */
@@ -2327,11 +2402,19 @@ section {
 }
 
 .info-icon {
-    font-size: 36px;
-    margin-bottom: 15px;
-    filter: drop-shadow(0 0 10px var(--primary));
+    font-size: 28px;
+    margin-bottom: 12px;
+    filter: grayscale(100%) brightness(1.15) contrast(0.95);
+    opacity: 0.8;
     position: relative;
     z-index: 1;
+}
+
+/* Utility: subtle emoji style for any element containing emoji */
+.emoji-subtle {
+    font-size: 0.9em;
+    filter: grayscale(100%) brightness(1.15) contrast(0.95);
+    opacity: 0.85;
 }
 
 .info-card h3 {
@@ -2423,7 +2506,7 @@ section {
     background: rgba(0, 0, 0, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.3);
     color: var(--text);
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     font-size: 14px;
     transition: all 0.3s ease;
     clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
@@ -2447,7 +2530,7 @@ section {
     background: var(--primary);
     color: var(--dark);
     border: none;
-    font-family: 'Courier New', monospace;
+    font-family: var(--font-sans);
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
@@ -3276,9 +3359,9 @@ img {
         padding: 60px 10px;
     }
     
-    /* Ensure only cube container has transforms; layout .container should not be skewed or scaled */
+    /* Ensure only cube container has transforms; shrink on very small screens to avoid overlap */
     .cube-container {
-        transform: skewY(0deg);
+        transform: scale(0.6) skewY(0deg);
         top: 0;
         margin: 0 auto;
     }
@@ -3289,7 +3372,8 @@ img {
         bottom: auto;
         left: auto;
         transform: none;
-        margin-top: 40px;
+        /* Extra space so it clears the cube visually */
+        margin-top: 56px;
         margin-bottom: 30px;
         display: flex;
         justify-content: center;

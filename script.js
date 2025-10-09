@@ -2,10 +2,29 @@
 let bootProgress = 0;
 const bootScreen = document.getElementById('boot-screen');
 const loadingProgress = document.querySelector('.loading-progress');
+const loadingLabel = document.querySelector('.loading-label');
+let bootStatusSwitched = false;
 
 function bootSequence() {
     const interval = setInterval(() => {
         bootProgress += Math.random() * 2.5 + 2;
+
+        // When almost done, show "SYSTEM ONLINE" for 1s before exiting
+        if (!bootStatusSwitched && bootProgress >= 96) {
+            bootStatusSwitched = true;
+            bootProgress = 100;
+            if (loadingProgress) loadingProgress.style.width = '100%';
+            if (loadingLabel) loadingLabel.textContent = 'SYSTEM ONLINE';
+            clearInterval(interval);
+            setTimeout(() => {
+                bootScreen.classList.add('hide');
+                setTimeout(() => {
+                    bootScreen.style.display = 'none';
+                }, 500);
+            }, 1000); // hold for 1s before hiding
+            return;
+        }
+
         if (bootProgress >= 100) {
             bootProgress = 100;
             clearInterval(interval);
@@ -16,7 +35,7 @@ function bootSequence() {
                 }, 500);
             }, 600);
         }
-        loadingProgress.style.width = bootProgress + '%';
+        if (loadingProgress) loadingProgress.style.width = bootProgress + '%';
     }, 150);
 }
 
@@ -837,3 +856,49 @@ if (soundToggleBtn && bgAudio) {
         }
     });
 }
+
+// ===== SIMPLE IMAGE BACKGROUND REMOVAL (DARK BG) =====
+(function removeDarkBgFromIcons() {
+  const imgs = document.querySelectorAll('img[data-remove-bg="dark"]');
+  if (!imgs.length) return;
+
+  imgs.forEach(img => {
+    if (img.complete) {
+      process(img);
+    } else {
+      img.addEventListener('load', () => process(img), { once: true });
+    }
+  });
+
+  function process(img) {
+    try {
+      const threshold = parseInt(img.getAttribute('data-threshold') || '60', 10);
+      const w = img.naturalWidth || 64;
+      const h = img.naturalHeight || 64;
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        // Compute luminance (perceived brightness)
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        if (lum < threshold) {
+          // Make dark pixels transparent
+          data[i + 3] = 0;
+        }
+      }
+      ctx.putImageData(imageData, 0, 0);
+      img.src = canvas.toDataURL('image/png');
+      img.style.mixBlendMode = 'normal';
+    } catch (e) {
+      // Fallback: keep blend mode if canvas processing fails
+      img.style.mixBlendMode = 'screen';
+    }
+  }
+})();
